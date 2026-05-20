@@ -21,6 +21,7 @@ function Model() {
 
   const small = useRef(new THREE.Group());
   const large = useRef(new THREE.Group());
+  const containerRef = useRef(null);
 
   const [smallRotation, setSmallRotation] = useState(0);
   const [largeRotation, setLargeRotation] = useState(0);
@@ -52,7 +53,10 @@ function Model() {
           Take a closer look
         </h1>
         <div className="flex flex-col items-center mt-5">
-          <div className="w-full h-[75vh] md:h-[90vh] overflow-hidden relative">
+          <div
+            className="w-full h-[75vh] md:h-[90vh] overflow-hidden relative"
+            ref={containerRef}
+          >
             <ModelView
               index={1}
               groupRef={small}
@@ -77,7 +81,7 @@ function Model() {
                 position: "absolute",
                 overflow: "hidden",
               }}
-              eventSource={document.getElementById("root")}
+              eventSource={containerRef.current}
             >
               <View.Port />
             </Canvas>
