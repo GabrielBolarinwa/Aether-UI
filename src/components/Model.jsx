@@ -75,10 +75,7 @@ function Model() {
               className="w-full  h-full"
               style={{
                 position: "fixed",
-                top: 0,
-                bottom: 0,
-                left: 0,
-                right: 0,
+                zIndex: 999,
                 overflow: "hidden",
               }}
               eventSource={document.getElementById("root")}
