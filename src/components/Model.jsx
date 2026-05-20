@@ -74,8 +74,7 @@ function Model() {
             <Canvas
               className="w-full  h-full"
               style={{
-                position: "fixed",
-                zIndex: 999,
+                position: "absolute",
                 overflow: "hidden",
               }}
               eventSource={document.getElementById("root")}
