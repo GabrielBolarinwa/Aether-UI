@@ -23,7 +23,10 @@ Sentry.init({
   replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1.0,
   tracesSampleRate: 1.0,
-  tracePropagationTargets: ["localhost", /^https:\/\/yourserver\.io\/api/],
+  tracePropagationTargets: [
+    "localhost",
+    /^https:\/\/gabrielbolarinwa-aether-ui\.vercel\.\/app/,
+  ],
   profileSessionSampleRate: 1.0,
   enableLogs: true,
 });
