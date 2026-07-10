@@ -21,8 +21,8 @@ function VideoCarousel() {
   });
   const [loadedData, setLoadedData] = useState([]);
   const { isEnd, isLastVideo, startPlay, videoId, isPlaying } = video;
+  gsap.registerPlugin(ScrollTrigger);
   useGSAP(() => {
-    gsap.registerPlugin(ScrollTrigger);
     gsap.to("#slider", {
       transform: `translateX(${-100 * videoId}%)`,
       duration: 2,
@@ -43,7 +43,7 @@ function VideoCarousel() {
     });
   }, [isEnd, videoId]);
   useEffect(() => {
-    if (loadedData.length > 3) {
+    if (loadedData.length > highlightSlides.length) {
       if (!isPlaying) {
         videoRef.current[videoId].pause();
       } else {
