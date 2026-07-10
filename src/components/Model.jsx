@@ -78,10 +78,14 @@ function Model() {
             <Canvas
               className="w-full  h-full"
               style={{
-                position: "absolute",
+                position: "fixed",
+                top: 0,
+                bottom: 0,
+                left: 0,
+                right: 0,
                 overflow: "hidden",
               }}
-              eventSource={containerRef.current}
+              eventSource={document.querySelector("body")}
             >
               <View.Port />
             </Canvas>

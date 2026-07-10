@@ -25,7 +25,7 @@ function Hero() {
     gsap.to("#cta", { opacity: 1, y: -50, delay: 1.5 });
   }, []);
   return (
-    <section className="w-full nav-height bg-black relative">
+    <section className="w-full min-h-dvh h-auto bg-black relative">
       <div className="h-5/6 w-full flex-center flex-col">
         <p className="hero-title" id="hero-text">
           iPhone 15 Pro
