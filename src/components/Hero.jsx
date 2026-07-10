@@ -25,7 +25,7 @@ function Hero() {
     gsap.to("#cta", { opacity: 1, y: -50, delay: 1.5 });
   }, []);
   return (
-    <section className="w-full min-h-dvh h-auto bg-black relative">
+    <section className="w-full h-auto bg-black relative">
       <div className="h-5/6 w-full flex-center flex-col">
         <p className="hero-title" id="hero-text">
           iPhone 15 Pro
@@ -44,7 +44,7 @@ function Hero() {
       </div>
       <div
         id="cta"
-        className="flex flex-col items-center opcity-0 translate-y-20"
+        className="flex flex-col items-center opcity-0 translate-y-[120%]"
       >
         .
         <a href="#highlights" className="btn">

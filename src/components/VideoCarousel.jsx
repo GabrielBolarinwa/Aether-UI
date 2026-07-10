@@ -43,7 +43,7 @@ function VideoCarousel() {
     });
   }, [isEnd, videoId]);
   useEffect(() => {
-    if (loadedData.length > highlightsSlides.length) {
+    if (loadedData.length >= highlightsSlides.length) {
       if (!isPlaying) {
         videoRef.current[videoId].pause();
       } else {
