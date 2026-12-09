@@ -17,7 +17,7 @@ export default function ModelView({
     <View
       index={index}
       id={gsapType}
-      className={`absolute w-full h-full ${index === 2 ? "-right-full" : ""}`}
+      className={`absolute h-full w-full ${index === 2 ? "-right-full" : ""}`}
     >
       <ambientLight intensity={0.3} />
       <PerspectiveCamera makeDefault position={[0, 0, 4]} />
@@ -33,7 +33,7 @@ export default function ModelView({
       />
       <group
         ref={groupRef}
-        name={`${index === 1}?'small':"large"`}
+        name={index === 1 ? "small" : "large"}
         position={[0, 0, 0]}
       >
         <Suspense fallback={<Loader />}>

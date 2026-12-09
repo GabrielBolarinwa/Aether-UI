@@ -11,9 +11,6 @@ Sentry.init({
   integrations: [
     Sentry.browserTracingIntegration(),
     Sentry.browserProfilingIntegration(),
-    Sentry.reactRouterV7BrowserTracingIntegration({
-      useEffect: React.useEffect,
-    }),
     Sentry.replayIntegration({
       maskAllText: false,
       blockAllMedia: false,
@@ -25,15 +22,12 @@ Sentry.init({
   tracesSampleRate: 1.0,
   tracePropagationTargets: [
     "localhost",
-    /^https:\/\/gabrielbolarinwa-aether-ui\.vercel\.\/app/,
+    /^https:\/\/gabrielbolarinwa-aether-ui\.vercel\.app/,
   ],
   profileSessionSampleRate: 1.0,
   enableLogs: true,
 });
 
-Sentry.metrics.count("button_click", 1);
-Sentry.metrics.gauge("page_load_time", 150);
-Sentry.metrics.distribution("response_time", 200);
 createRoot(document.querySelector("body")).render(
   <StrictMode>
     <App />

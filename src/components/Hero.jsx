@@ -44,9 +44,8 @@ function Hero() {
       </div>
       <div
         id="cta"
-        className="flex flex-col items-center opcity-0 translate-y-[120%]"
+        className="flex flex-col items-center opacity-0 translate-y-[120%]"
       >
-        .
         <a href="#highlights" className="btn">
           Buy
         </a>

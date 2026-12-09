@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/all";
 
 function VideoCarousel() {
   const videoRef = useRef([]);
+  const trackRef = useRef(null);
   const setVideoRefElements = (el) => {
     if (el && !videoRef.current.includes(el)) {
       videoRef.current.push(el);
@@ -23,25 +24,21 @@ function VideoCarousel() {
   const { isEnd, isLastVideo, startPlay, videoId, isPlaying } = video;
   gsap.registerPlugin(ScrollTrigger);
   useGSAP(() => {
-    gsap.to("#slider", {
+    gsap.to(".slide", {
       transform: `translateX(${-100 * videoId}%)`,
       duration: 2,
       ease: "power2.inOut",
     });
-    gsap.to("#video", {
-      scrollTrigger: {
-        trigger: "#video",
-        toggleActions: "restart none none none",
-      },
-      onComplete: () => {
-        setVideo((prevVideo) => ({
-          ...prevVideo,
-          startPlay: true,
-          isPlaying: true,
-        }));
-      },
-    });
   }, [isEnd, videoId]);
+  useGSAP(() => {
+    ScrollTrigger.create({
+      trigger: trackRef.current,
+      start: "top 70%",
+      once: true,
+      onEnter: () =>
+        setVideo((prev) => ({ ...prev, startPlay: true, isPlaying: true })),
+    });
+  }, []);
   useEffect(() => {
     if (loadedData.length >= highlightsSlides.length) {
       if (!isPlaying) {
@@ -149,17 +146,16 @@ function VideoCarousel() {
     <>
       <div className="flex items-center">
         {highlightsSlides.map((list, i) => (
-          <div key={list.id} id="slider" className="sm:pr-20 pr-10">
+          <div key={list.id} className="slide pr-10 sm:pr-20">
             <div className="video-carousel_container">
-              <div className="w-full h-full rounded-3xl overflow-hidden bg-black flex-center">
+              <div className="flex-center h-full w-full overflow-hidden rounded-3xl bg-black">
                 <video
                   playsInline={true}
                   preload="auto"
                   muted
-                  id="video"
                   src={list.video}
                   ref={setVideoRefElements}
-                  className={`${list.id === 2 && "translate-x-44"} pointer-events-none`}
+                  className={`${list.id === 2 ? "translate-x-44" : ""} carousel-video pointer-events-none`}
                   onEnded={() =>
                     i !== 3
                       ? handleProcess("video-end", i)
@@ -176,7 +172,7 @@ function VideoCarousel() {
               </div>
               <div className="absolute top-12 left-[5%] z-10">
                 {list.textLists.map((text) => (
-                  <p key={text} className="md:text-2xl font-medium">
+                  <p key={text} className="font-medium md:text-2xl">
                     {text}
                   </p>
                 ))}
@@ -185,14 +181,14 @@ function VideoCarousel() {
           </div>
         ))}
       </div>
-      <div className="relative flex-center mt-10">
-        <div className="flex-center py-5 px-7 bg-gray-300 backdrop-blur rounded-full">
+      <div className="flex-center relative mt-10">
+        <div className="flex-center rounded-full bg-gray-300 px-7 py-5 backdrop-blur">
           {videoRef.current.map((_, i) => {
             return (
               <span
                 key={i}
                 ref={setVideoDivRefElements}
-                className="mx-2 w-3 h-3 bg-gray-200 rounded-full relative cursor-pointer"
+                className="relative mx-2 h-3 w-3 cursor-pointer rounded-full bg-gray-200"
               >
                 <span
                   className="absolute h-full w-full rounded-full"
