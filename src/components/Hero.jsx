@@ -25,12 +25,12 @@ function Hero() {
     gsap.to("#cta", { opacity: 1, y: -50, delay: 1.5 });
   }, []);
   return (
-    <section className="w-full h-auto bg-black relative">
-      <div className="h-5/6 w-full flex-center flex-col">
+    <section className="relative h-auto w-full bg-black">
+      <div className="flex-center h-5/6 w-full flex-col">
         <p className="hero-title" id="hero-text">
           iPhone 15 Pro
         </p>
-        <div className="md:w-10/12 w-9/12">
+        <div className="w-9/12 md:w-10/12">
           <video
             className="pointer-events-none"
             autoPlay
@@ -44,12 +44,12 @@ function Hero() {
       </div>
       <div
         id="cta"
-        className="flex flex-col items-center opacity-0 translate-y-[120%]"
+        className="flex translate-y-[120%] flex-col items-center opacity-0"
       >
         <a href="#highlights" className="btn">
           Buy
         </a>
-        <p className="font-normal text-xl">From $199/month or $999</p>
+        <p className="text-xl font-normal">From $199/month or $999</p>
       </div>
     </section>
   );
