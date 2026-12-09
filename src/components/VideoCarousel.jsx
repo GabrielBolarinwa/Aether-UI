@@ -157,7 +157,7 @@ function VideoCarousel() {
                   ref={setVideoRefElements}
                   className={`${list.id === 2 ? "translate-x-44" : ""} carousel-video pointer-events-none`}
                   onEnded={() =>
-                    i !== 3
+                    i !== highlightsSlides.length - 1
                       ? handleProcess("video-end", i)
                       : handleProcess("video-last")
                   }

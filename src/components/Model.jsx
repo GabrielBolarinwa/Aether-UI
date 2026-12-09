@@ -9,6 +9,7 @@ import { View } from "@react-three/drei";
 import { models, sizes } from "../constants";
 import { animateWithGsapTimeline } from "../utils/animations";
 
+const eventSource = document.querySelector("body");
 function Model() {
   const [size, setSize] = useState("small");
   const [model, setModel] = useState({
@@ -45,16 +46,16 @@ function Model() {
       y: 0,
       opacity: 1,
     });
-  });
+  }, []);
   return (
     <section className="common-padding">
       <div className="screen-max-width">
         <h1 id="heading" className="section-heading">
           Take a closer look
         </h1>
-        <div className="flex flex-col items-center mt-5">
+        <div className="mt-5 flex flex-col items-center">
           <div
-            className="w-full h-[75vh] md:h-[90vh] overflow-hidden relative"
+            className="relative h-[75vh] w-full overflow-hidden md:h-[90vh]"
             ref={containerRef}
           >
             <ModelView
@@ -76,7 +77,7 @@ function Model() {
               size={size}
             />
             <Canvas
-              className="w-full  h-full"
+              className="h-full w-full"
               style={{
                 position: "fixed",
                 top: 0,
@@ -85,24 +86,29 @@ function Model() {
                 right: 0,
                 overflow: "hidden",
               }}
-              eventSource={document.querySelector("body")}
+              eventSource={eventSource}
             >
               <View.Port />
             </Canvas>
           </div>
           <div className="mx-auto w-full">
-            <p className="text-sm font-light text-center mb-5">{model.title}</p>
+            <p className="mb-5 text-center text-sm font-light">{model.title}</p>
             <div className="flex-center">
               <ul className="color-container">
-                {models.map((model, i) => {
+                {models.map((colorOption, i) => {
                   return (
                     <li
                       key={i}
-                      className="w-6 h-6  rounded-full mx-2"
+                      className="mx-2 h-6 w-6 rounded-full"
                       style={{
-                        backgroundColor: model.color[0],
+                        backgroundColor: colorOption.color[0],
+                        outline:
+                          model.title === colorOption.title
+                            ? "2px color solid"
+                            : "none",
                       }}
-                      onClick={() => setModel(model)}
+                      tabIndex={0}
+                      onClick={() => setModel(colorOption)}
                     />
                   );
                 })}
@@ -111,11 +117,12 @@ function Model() {
                 {sizes.map(({ label, value }) => (
                   <span
                     key={label}
-                    className="size-btn "
+                    className="size-btn"
                     style={{
                       backgroundColor: size === value ? "white" : "transparent",
                       color: size === value ? "black" : "white",
                     }}
+                    tabIndex={0}
                     onClick={() => setSize(value)}
                   >
                     {label}
