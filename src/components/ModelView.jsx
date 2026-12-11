@@ -1,4 +1,9 @@
-import { OrbitControls, PerspectiveCamera, View } from "@react-three/drei";
+import {
+  OrbitControls,
+  PerspectiveCamera,
+  Preload,
+  View,
+} from "@react-three/drei";
 import Lights from "./Lights";
 import { Suspense } from "react";
 import Model from "./iPhone";
@@ -42,6 +47,7 @@ export default function ModelView({
             item={item}
             size={size}
           />
+          <Preload all />
         </Suspense>
       </group>
     </View>

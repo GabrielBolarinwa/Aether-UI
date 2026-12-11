@@ -1,16 +1,27 @@
-import { useGSAP } from "@gsap/react";
+import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
 import ModelView from "./ModelView";
-import { useEffect, useRef, useState } from "react";
-import { yellowImg } from "../utils";
+import {useEffect, useRef, useState} from "react";
+import {yellowImg} from "../utils";
 import * as THREE from "three";
-import { Canvas } from "@react-three/fiber";
-import { View } from "@react-three/drei";
-import { models, sizes } from "../constants";
-import { animateWithGsapTimeline } from "../utils/animations";
+import {Canvas} from "@react-three/fiber";
+import {View} from "@react-three/drei";
+import {models, sizes} from "../constants";
+import {animateWithGsapTimeline} from "../utils/animations";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
 
 const eventSource = document.querySelector("body");
 function Model() {
+  const [visible, setVisible] = useState(false);
+  const sectionRef = useRef(null);
+  useGSAP(() => {
+    ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) => setVisible(self.isActive),
+    });
+  });
   const [size, setSize] = useState("small");
   const [model, setModel] = useState({
     title: "iPhone 15 Pro in Natural Titanium",
@@ -48,7 +59,7 @@ function Model() {
     });
   }, []);
   return (
-    <section className="common-padding">
+    <section className="common-padding" ref={sectionRef}>
       <div className="screen-max-width">
         <h1 id="heading" className="section-heading">
           Take a closer look
@@ -86,6 +97,8 @@ function Model() {
                 right: 0,
                 overflow: "hidden",
               }}
+              frameloop={visible ? "always" : "never"}
+              dpr={[1, 1.75]}
               eventSource={eventSource}
             >
               <View.Port />

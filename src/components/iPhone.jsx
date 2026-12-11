@@ -7,11 +7,26 @@ License: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
 Source: https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7
 Title: Apple iPhone 15 Pro Max Black
 */
-import { useGLTF, useTexture } from "@react-three/drei";
-import { useEffect } from "react";
+import {useGLTF, useTexture} from "@react-three/drei";
+import {useEffect, useMemo} from "react";
 import * as THREE from "three";
+import {KTX2Loader} from "three/examples/jsm/loaders/KTX2Loader";
+import {useThree} from "@react-three/fiber";
+
 export default function Model(props) {
-  const { nodes, materials } = useGLTF("/models/scene-transformed.glb");
+  const gl = useThree((s) => s.gl);
+  const ktx2 = useMemo(
+    () => new KTX2Loader().setTranscoderPath("/basis/").detectSupport(gl),
+    [gl],
+  );
+  const { nodes, materials } = useGLTF(
+    "/models/scene-transformed.glb",
+    "/draco/",
+    true,
+    (loader) => {
+      loader.setKTX2Loader(ktx2);
+    },
+  );
   const texture = useTexture(props.item.img);
   useEffect(() => {
     Object.entries(materials).map((material) => {
@@ -190,5 +205,3 @@ export default function Model(props) {
     </group>
   );
 }
-
-useGLTF.preload("/models/scene-transformed.glb");
