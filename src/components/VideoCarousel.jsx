@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { pauseImg, playImg, replayImg } from "../utils";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/all";
+import VideoSources from "./VideoSources";
 
 function VideoCarousel() {
   const videoRef = useRef([]);
@@ -35,10 +36,16 @@ function VideoCarousel() {
       trigger: trackRef.current,
       start: "top 70%",
       once: true,
-      onEnter: () =>
-        setVideo((prev) => ({ ...prev, startPlay: true, isPlaying: true })),
+      onEnter: () => {
+        if (videoRef.current[0]) videoRef.current[0].preload = "auto";
+        setVideo((prev) => ({ ...prev, startPlay: true, isPlaying: true }));
+      },
     });
   }, []);
+  useEffect(() => {
+    const next = videoRef.current[videoId + 1];
+    if (next) next.preload = "auto";
+  }, [videoId]);
   useEffect(() => {
     if (loadedData.length >= highlightsSlides.length) {
       if (!isPlaying) {
@@ -151,9 +158,9 @@ function VideoCarousel() {
               <div className="flex-center h-full w-full overflow-hidden rounded-3xl bg-black">
                 <video
                   playsInline={true}
-                  preload="auto"
+                  preload="metadata"
                   muted
-                  src={list.video}
+                  poster={list.video.poster}
                   ref={setVideoRefElements}
                   className={`${list.id === 2 ? "translate-x-44" : ""} carousel-video pointer-events-none`}
                   onEnded={() =>
@@ -168,7 +175,9 @@ function VideoCarousel() {
                     }))
                   }
                   onLoadedMetadata={(e) => handleLoadedMetaData(i, e)}
-                ></video>
+                >
+                  <VideoSources video={list.video} />
+                </video>
               </div>
               <div className="absolute top-12 left-[5%] z-10">
                 {list.textLists.map((text) => (

@@ -3,6 +3,8 @@ import { chipImg, frameImg, frameVideo } from "../utils";
 import gsap from "gsap";
 import { useRef } from "react";
 import { animateWithGsap } from "../utils/animations";
+import VideoSources from "./VideoSources";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 function HowItWorks() {
   useGSAP(() => {
@@ -24,10 +26,19 @@ function HowItWorks() {
     });
   }, []);
   const videoRef = useRef();
+  useGSAP(() => {
+    ScrollTrigger.create({
+      trigger: videoRef.current,
+      start: "top 80%",
+      end: "bottom 20%",
+      onToggle: (self) =>
+        self.isActive ? videoRef.current.play() : videoRef.current.pause(),
+    });
+  }, []);
   return (
     <section className="common-padding">
       <div className="screen-max-width">
-        <div id="chip" className="flex-center w-full my-20">
+        <div id="chip" className="flex-center my-20 w-full">
           <img src={chipImg} alt="chip" width={100} height={100} />
         </div>
         <div className="flex flex-col items-center">
@@ -38,13 +49,13 @@ function HowItWorks() {
             It's here. The biggest redesign in the history of Apple GPUs
           </p>
         </div>
-        <div className="mt-10 md:mt-20 mb-14">
-          <div className="relative h-full flex-center">
+        <div className="mt-10 mb-14 md:mt-20">
+          <div className="flex-center relative h-full">
             <div className="overflow-hidden">
               <img
                 src={frameImg}
                 alt="frame"
-                className="bg-transparent relative z-10"
+                className="relative z-10 bg-transparent"
               />
             </div>
 
@@ -53,19 +64,21 @@ function HowItWorks() {
                 className="pointer-events-none"
                 playsInline
                 preload="none"
-                src={frameVideo}
+                key={frameVideo.poster}
+                poster={frameVideo.poster}
                 muted
-                autoPlay
                 ref={videoRef}
-              ></video>
+              >
+                <VideoSources video={frameVideo} />
+              </video>
             </div>
           </div>
-          <p className="text-gray font-semibold text-center mt-3">
+          <p className="text-gray mt-3 text-center font-semibold">
             Honkai: Star Rail
           </p>
         </div>
         <div className="hiw-text-container">
-          <div className="flex flex-1 justify-center flex-col">
+          <div className="flex flex-1 flex-col justify-center">
             <p className="hiw-text g_fadeIn">
               A17 Pro is an entirely new class of iPhone chip that delivers our{" "}
               <span className="text-white">
@@ -80,7 +93,7 @@ function HowItWorks() {
               with incredibly detaiiled enviroments and characters
             </p>
           </div>
-          <div className="flex-1 flex justify-center flex-col g_fadeIn">
+          <div className="g_fadeIn flex flex-1 flex-col justify-center">
             <p className="hiw-text">New</p>
             <p className="hiw-bigtext">Pro-class GPU</p>
             <p className="hiw-text">with 6 cores</p>

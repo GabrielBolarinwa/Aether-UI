@@ -24,19 +24,19 @@ export const highlightsSlides = [
   },
   {
     id: 2,
-    textLists: ["Titanium.", "So strong. So light. So Pro."],
-    video: highlightSecondVideo,
-    videoDuration: 5,
-  },
-  {
-    id: 3,
     textLists: [
       "iPhone 15 Pro Max has the",
       "longest optical zoom in",
       "iPhone ever. Far out.",
     ],
-    video: highlightThirdVideo,
+    video: highlightSecondVideo,
     videoDuration: 2,
+  },
+  {
+    id: 3,
+    textLists: ["Titanium.", "So strong. So light. So Pro."],
+    video: highlightThirdVideo,
+    videoDuration: 5,
   },
   {
     id: 4,
@@ -50,19 +50,19 @@ export const models = [
   {
     id: 1,
     title: "iPhone 15 Pro in Natural Titanium",
-    color: ["#8F8A81", "#ffe7b9", "#6f6c64"],
+    color: ["#8f8a81", "#ffe7b9", "#6f6c64"],
     img: yellowImg,
   },
   {
     id: 2,
     title: "iPhone 15 Pro in Blue Titanium",
-    color: ["#53596E", "#6395ff", "#21242e"],
+    color: ["#53596e", "#6395ff", "#21242e"],
     img: blueImg,
   },
   {
     id: 3,
     title: "iPhone 15 Pro in White Titanium",
-    color: ["#C9C8C2", "#ffffff", "#C9C8C2"],
+    color: ["#c9c8c2", "#ffffff", "#c9c8c2"],
     img: whiteImg,
   },
   {

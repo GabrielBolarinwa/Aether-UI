@@ -2,6 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { heroVideo, smallHeroVideo } from "../utils";
 import { useEffect, useState } from "react";
+import VideoSources from "./VideoSources";
 
 function Hero() {
   const [videoSrc, setVideoSrc] = useState(
@@ -36,9 +37,10 @@ function Hero() {
             autoPlay
             muted
             playsInline={true}
-            key={videoSrc}
+            key={videoSrc.poster}
+            poster={videoSrc.poster}
           >
-            <source src={videoSrc} type="video/mp4" />
+            <VideoSources video={videoSrc} />
           </video>
         </div>
       </div>
