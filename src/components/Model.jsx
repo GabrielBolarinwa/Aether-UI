@@ -108,23 +108,17 @@ function Model() {
             <p className="mb-5 text-center text-sm font-light">{model.title}</p>
             <div className="flex-center">
               <ul className="color-container">
-                {models.map((colorOption, i) => {
-                  return (
-                    <li
-                      key={i}
-                      className="mx-2 h-6 w-6 rounded-full"
-                      style={{
-                        backgroundColor: colorOption.color[0],
-                        outline:
-                          model.title === colorOption.title
-                            ? "2px color solid"
-                            : "none",
-                      }}
-                      tabIndex={0}
-                      onClick={() => setModel(colorOption)}
-                    />
-                  );
-                })}
+                {models.map((colorOption, i) => (
+                  <li
+                    key={i}
+                    className={`mx-2 h-6 w-6 rounded-full ${model.title === colorOption.title ? "outline-2 outline-white" : ""}`}
+                    style={{
+                      backgroundColor: colorOption.color[0],
+                    }}
+                    tabIndex={0}
+                    onClick={() => setModel(colorOption)}
+                  />
+                ))}
               </ul>
               <button className="size-btn-container">
                 {sizes.map(({ label, value }) => (
