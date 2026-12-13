@@ -24,6 +24,12 @@ export const highlightsSlides = [
   },
   {
     id: 2,
+    textLists: ["Titanium.", "So strong. So light. So Pro."],
+    video: highlightThirdVideo,
+    videoDuration: 5,
+  },
+  {
+    id: 3,
     textLists: [
       "iPhone 15 Pro Max has the",
       "longest optical zoom in",
@@ -31,12 +37,6 @@ export const highlightsSlides = [
     ],
     video: highlightSecondVideo,
     videoDuration: 2,
-  },
-  {
-    id: 3,
-    textLists: ["Titanium.", "So strong. So light. So Pro."],
-    video: highlightThirdVideo,
-    videoDuration: 5,
   },
   {
     id: 4,
