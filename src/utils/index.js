@@ -1,4 +1,3 @@
-import hero from "/assets/images/hero.webp";
 import heroWebm from "/assets/videos/opt/hero.vp9.webm";
 import heroMp4 from "/assets/videos/opt/hero.h264.mp4";
 import heroPoster from "/assets/videos/opt/hero.poster.jpg";
@@ -40,8 +39,6 @@ import explore1 from "/assets/images/explore1.webp";
 import explore2 from "/assets/images/explore2.webp";
 import chip from "/assets/images/chip.webp";
 import frame from "/assets/images/frame.webp";
-
-export const heroImg = hero;
 
 export const heroVideo = { webm: heroWebm, mp4: heroMp4, poster: heroPoster };
 export const smallHeroVideo = {

@@ -10,8 +10,8 @@ import { models, sizes } from "../constants";
 import { animateWithGsapTimeline } from "../utils/animations";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const eventSource = document.querySelector("body");
 function Model() {
+  const eventSource = document.body;
   const [visible, setVisible] = useState(false);
   const sectionRef = useRef(null);
   useGSAP(() => {

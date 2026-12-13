@@ -1,6 +1,6 @@
 {
-  "installCommand": "npm install --include=optional",
-  "buildCommand": "npm run build",
+  "installCommand": "pnpm install --include=optional",
+  "buildCommand": "pnpm run build",
   "headers": [
     {
       "source": "/(.*)",
