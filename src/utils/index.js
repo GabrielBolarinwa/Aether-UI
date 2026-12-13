@@ -1,4 +1,4 @@
-import hero from "/assets/images/hero.jpeg";
+import hero from "/assets/images/hero.webp";
 import heroWebm from "/assets/videos/opt/hero.vp9.webm";
 import heroMp4 from "/assets/videos/opt/hero.h264.mp4";
 import heroPoster from "/assets/videos/opt/hero.poster.jpg";
@@ -32,14 +32,14 @@ import replay from "/assets/images/replay.svg";
 import play from "/assets/images/play.svg";
 import pause from "/assets/images/pause.svg";
 
-import yellow from "/assets/images/yellow.jpg";
-import blue from "/assets/images/blue.jpg";
-import white from "/assets/images/white.jpg";
-import black from "/assets/images/black.jpg";
-import explore1 from "/assets/images/explore1.jpg";
-import explore2 from "/assets/images/explore2.jpg";
-import chip from "/assets/images/chip.jpeg";
-import frame from "/assets/images/frame.png";
+import yellow from "/assets/images/yellow.webp";
+import blue from "/assets/images/blue.webp";
+import white from "/assets/images/white.webp";
+import black from "/assets/images/black.webp";
+import explore1 from "/assets/images/explore1.webp";
+import explore2 from "/assets/images/explore2.webp";
+import chip from "/assets/images/chip.webp";
+import frame from "/assets/images/frame.webp";
 
 export const heroImg = hero;
 
