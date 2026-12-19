@@ -12,6 +12,7 @@ import {useEffect, useMemo} from "react";
 import * as THREE from "three";
 import {KTX2Loader} from "three/examples/jsm/loaders/KTX2Loader";
 import {useThree} from "@react-three/fiber";
+import glbURL from "../assets/models/scene-transformed.glb?url"
 
 export default function Model(props) {
   const gl = useThree((s) => s.gl);
@@ -20,7 +21,7 @@ export default function Model(props) {
     [gl],
   );
   const { nodes, materials } = useGLTF(
-    "/models/scene-transformed.glb",
+    glbURL,
     "/draco/",
     true,
     (loader) => {
