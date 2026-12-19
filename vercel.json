@@ -1,27 +1,33 @@
 {
-  "installCommand": "pnpm install --include=optional",
-  "buildCommand": "pnpm run build",
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
+    "installCommand": "pnpm install --include=optional",
+    "buildCommand": "pnpm run build",
+    "headers": [
         {
-          "key": "Document-Policy",
-          "value": "js-profiling"
-        },
-      ]
-    },
-{
-          "source": "/draco/(.*)",
-          "headers": [
-            { "key": "Cache-Control", "value": "public, max-age=604800" }
-          ]
+            "source": "/(.*)",
+            "headers": [
+                {
+                    "key": "Document-Policy",
+                    "value": "js-profiling"
+                }
+            ]
         },
         {
-          "source": "/basis/(.*)",
-          "headers": [
-            { "key": "Cache-Control", "value": "public, max-age=604800" }
-          ]
+            "source": "/draco/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=604800"
+                }
+            ]
+        },
+        {
+            "source": "/basis/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=604800"
+                }
+            ]
         }
-  ]
+    ]
 }
