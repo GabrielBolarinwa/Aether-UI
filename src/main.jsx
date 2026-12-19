@@ -13,18 +13,19 @@ Sentry.init({
     Sentry.browserProfilingIntegration(),
     Sentry.replayIntegration({
       maskAllText: false,
-      blockAllMedia: false,
+      blockAllMedia: true,
+      sendDefaultPii: true,
     }),
     Sentry.consoleLoggingIntegration({ levels: ["log", "warn", "error"] }),
   ],
   replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1.0,
-  tracesSampleRate: 1.0,
+  tracesSampleRate: 0.2,
   tracePropagationTargets: [
     "localhost",
     /^https:\/\/gabrielbolarinwa-aether-ui\.vercel\.app/,
   ],
-  profileSessionSampleRate: 1.0,
+  profileSessionSampleRate: 0.05,
   enableLogs: true,
 });
 
