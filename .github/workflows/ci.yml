@@ -21,11 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Version comes from packageManager — absent field fails here, loudly.
       - uses: pnpm/action-setup@v4
 
-      # MUST run after pnpm/action-setup: with cache: pnpm, setup-node
-      # shells out to `pnpm store path` to resolve the cache directory.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
