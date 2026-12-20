@@ -50,8 +50,8 @@ function VideoCarousel() {
     if (loadedData.length >= highlightsSlides.length) {
       if (!isPlaying) {
         videoRef.current[videoId].pause();
-      } else {
-        startPlay && videoRef.current[videoId].play();
+      } else if (startPlay) {
+        videoRef.current[videoId].play();
       }
     }
   }, [startPlay, videoId, isPlaying, loadedData]);
